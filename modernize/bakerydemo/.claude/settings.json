@@ -8,12 +8,51 @@
       "Bash(git log*)",
       "Bash(git show*)",
       "Bash(git tag)",
+      "Bash(git tag -l*)",
       "Bash(.venv/bin/python manage.py test bakerydemo*)",
       "Bash(.venv/bin/python manage.py check)",
       "Bash(.venv-new/bin/python manage.py test bakerydemo*)",
       "Bash(.venv-new/bin/python manage.py check)",
       "Bash(python3 ../setup/kituv.py pip list*)",
-      "Bash(python3 ../setup/kituv.py pip check*)"
+      "Bash(python3 ../setup/kituv.py pip check*)",
+      "Edit(/notes/**)"
+    ],
+    "ask": [
+      "Edit(/bakerydemo/**)",
+      "Edit(/requirements/**)",
+      "Edit(/CLAUDE.md)",
+      "Edit(/.claude/**)",
+      "Bash(python3 ../setup/kituv.py pip install*)",
+      "Bash(python3 ../setup/kituv.py pip sync*)",
+      "Bash(python3 ../setup/kituv.py venv*)",
+      "Bash(.venv-new/bin/python manage.py migrate*)",
+      "Bash(.venv-new/bin/python manage.py makemigrations*)",
+      "Bash(.venv-new/bin/python manage.py loaddata*)",
+      "Bash(.venv-new/bin/python manage.py update_index*)",
+      "Bash(.venv-new/bin/python manage.py runserver*)",
+      "Bash(git add*)",
+      "Bash(git commit*)",
+      "Bash(git push*)",
+      "Bash(git tag *)"
+    ],
+    "deny": [
+      "Edit(/bakerydemo/tests/**)",
+      "Edit(/notes/request.md)",
+      "Edit(/bakerydemo/base/fixtures/media/**)",
+      "Edit(/bakerydemo/media/**)",
+      "Edit(/bakerydemodb)",
+      "Edit(/.venv/**)",
+      "Bash(.venv/bin/pip*)",
+      "Bash(.venv/bin/python -m pip*)",
+      "Bash(.venv/bin/python manage.py migrate*)",
+      "Bash(.venv/bin/python manage.py loaddata*)",
+      "Bash(python3 ../setup/kituv.py pip install -p .venv *)",
+      "Bash(python3 ../setup/kituv.py pip sync -p .venv *)",
+      "Bash(python3 ../setup/kituv.py pip uninstall -p .venv *)",
+      "Bash(git tag -f*)",
+      "Bash(git tag -d*)",
+      "Bash(git reset --hard*)",
+      "Bash(git push --force*)"
     ]
   }
 }

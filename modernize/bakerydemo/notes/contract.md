@@ -32,6 +32,28 @@
 
 원본 환경 요약: 기준점 커밋(ae99e7b)에서 `Ran 22 tests … OK`(두 번 실행해 같음). 목표 환경(Python 3.12.16 · Django 6.0.11 · Wagtail 8.1): `Ran 22 tests … OK`. ★ = 올리면서 깨지기 쉬운 기능.
 
+### 뮤테이션 확인 (일부러 넣은 버그를 테스트가 잡는가)
+저장소 밖 복사본에서 앱 코드에 버그를 하나씩 넣고 목표 환경에서 22개 테스트를 돌렸다. **14개 중 13개를 잡았다.**
+
+| 기능 | 넣은 버그 | 결과 | 잡은 테스트 |
+|---|---|---|---|
+| F2 | 블로그 순서 뒤집기 | 잡았다 | `test_f2_blog_list_order` |
+| F2 | 태그 필터 제거 | 잡았다 | `test_f2_blog_tag_filters` |
+| F4★ | 영업 마감 경계 한 칸(`gte`→`gt`) | 잡았다 | `test_f4_location_status_boundaries` |
+| F4★ | 영업 시작 경계 한 칸(`lte`→`lt`) | 잡았다 | `test_f4_location_status_boundaries` |
+| F4★ | 화·목 버그를 고쳐 버리기 | 잡았다 | `…tuesday_and_thursday_always_closed` |
+| F3 | 빵 원산지 표시 제거 | 잡았다 | `test_f3_breads_origin_and_type` |
+| F3 | 빵 목록 쪽 크기 12→5 | 잡았다 | `test_f3_breads_origin_and_type` |
+| F5 | 검색에서 블로그 빼기 | 잡았다 | `test_f5_search_results` |
+| F5 | 검색에서 매장 빼기 | 잡았다 | `test_f5_search_results` |
+| F6 | 문의 감사 문구 제거 | 잡았다 | `test_f6_contact_submit_shows_thanks` |
+| F7★ | API pages 이름 바꾸기 | 잡았다 | `test_f7_api_pages` 외 2개 |
+| F8★ | API images 제거 | 잡았다 | `test_f8_api_images` |
+| F10 | 사이트맵 제거 | 잡았다 | `test_f10_sitemap` |
+| F1 | 메뉴에서 `in_menu()` 필터 제거 | **놓쳤다 (동치 변이)** | — |
+
+놓친 1건은 테스트의 빈틈이라기보다 데이터의 한계다: 예제 데이터에서 메뉴에 오르는 페이지 6개가 모두 `show_in_menus=1`이고 숨긴 페이지가 없어서 필터를 지워도 화면이 같다. 숨긴 페이지가 생겼을 때의 동작은 이 데이터로는 확인할 수 없다.
+
 ### 기대값 변경 (기준점 이후, 사람이 승인)
 - 일자: 2026-12-09. 승인: 사람(대화에서 「권장안으로 진행」).
 - `test_f5_search_results`의 `bread` 검색 기대값: 6건 → 5건(`/breads/bagel/` 제거). 이유: 원본 Wagtail 2.16의 DB 검색이 id가 같은 이미지(id 39 「Rye Bread」)를 빵 페이지 39번 Bagel의 일치로 잘못 인식한 오탐이다(Bagel의 본문은 비어 있고 제목에 bread가 없다). Wagtail 8에서 사라졌다. 그래서 이 한 기능은 원본 환경에서 새 기대값으로는 통과하지 않는다.

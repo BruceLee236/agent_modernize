@@ -51,7 +51,8 @@
 - 완료 상태: (선택) 의존 제거 또는 교체. 완료 조건 넷에는 포함되지 않아 이번에는 손대지 않았다.
 - 확인 방법: 브라우저 폭 좁혀 ☰ 단추로 메뉴 열기
 
-## P10. 알려진 취약점 집계 — 미검증
-- 문제: 교안이 말한 「100건 이상」을 직접 집계하지 못했다(`pip-audit` 실행이 거부됨).
-- 완료 상태: 새 환경의 취약점 건수를 직접 잰 값으로 기록
-- 확인 방법: 사람이 허용한 뒤 `pip-audit`을 `.venv-new`에 실행
+## P10. 알려진 취약점 — 해결 (140건 → 0건, 직접 집계)
+- 문제: 2022 설치 목록에 알려진 취약점이 걸려 있다(교안: 「100건 이상」).
+- 근거: `../setup/lock-2022.txt`(38개 패키지)를 `pip-audit --no-deps --disable-pip`로 검사: 6개 패키지에 **140건** — Pillow 9.5.0 71건 · Wagtail 2.16.3 37건 · Django 4.0.10 19건 · djangorestframework 3.15.1 7건 · soupsieve 2.10 3건 · setuptools 81.0.0 3건. 교안의 수치(100건 이상, 절반이 Pillow)와 맞다.
+- 완료 상태: 새 환경의 알려진 취약점이 0건
+- 확인 방법: `python3 ../setup/kituv.py pip freeze -p .venv-new > freeze.txt` 후 `python3 ../setup/kituv.py tool run pip-audit -r freeze.txt --no-deps --disable-pip` → `No known vulnerabilities found`(41개 패키지). 2026-12-09 기준이며 시간이 지나면 건수는 달라질 수 있다.
