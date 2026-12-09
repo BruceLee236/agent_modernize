@@ -1,0 +1,68 @@
+{
+ "/locations/akranes/": {
+  "hours": [
+   "MON: 09:00 - 18:00 UTC",
+   "TUES: 09:00 - 20:00 UTC",
+   "WED: 06:00 - 18:00 UTC",
+   "THUR: 09:00 - 22:00 UTC",
+   "FRI: 09:00 - 18:00 UTC",
+   "SAT: 09:00 - 13:00 UTC",
+   "SUN: -- - -- UTC"
+  ]
+ },
+ "/locations/hofn/": {
+  "hours": [
+   "MON: 09:00 - 18:00 UTC",
+   "TUES: 09:00 - 20:00 UTC",
+   "WED: 06:00 - 18:00 UTC",
+   "THUR: 09:00 - 22:00 UTC",
+   "FRI: 09:00 - 18:00 UTC",
+   "SAT: 09:00 - 13:00 UTC",
+   "SUN: -- - -- UTC"
+  ]
+ },
+ "/locations/london/": {
+  "hours": [
+   "MON: 06:00 - 20:00 UTC",
+   "TUES: 05:00 - 21:00 UTC",
+   "WED: 08:00 - 18:00 UTC",
+   "THUR: 07:00 - 19:00 UTC",
+   "FRI: -- - -- UTC",
+   "SAT: 07:00 - 19:00 UTC",
+   "SUN: 09:00 - 12:00 UTC"
+  ]
+ },
+ "/locations/new-york/": {
+  "hours": [
+   "MON: 08:00 - 18:00 UTC",
+   "TUES: 08:00 - 20:00 UTC",
+   "WED: 08:00 - 20:00 UTC",
+   "THUR: 08:00 - 17:00 UTC",
+   "FRI: 08:00 - 17:00 UTC",
+   "SAT: -- - -- UTC",
+   "SUN: -- - -- UTC"
+  ]
+ },
+ "/locations/reykjavik/": {
+  "hours": [
+   "MON: 09:00 - 18:00 UTC",
+   "TUES: 09:00 - 20:00 UTC",
+   "WED: 06:00 - 18:00 UTC",
+   "THUR: 09:00 - 22:00 UTC",
+   "FRI: 09:00 - 18:00 UTC",
+   "SAT: 09:00 - 13:00 UTC",
+   "SUN: -- - -- UTC"
+  ]
+ },
+ "/locations/wellington/": {
+  "hours": [
+   "MON: 08:00 - 18:00 UTC",
+   "TUES: -- - -- UTC",
+   "WED: 09:00 - 18:00 UTC",
+   "THUR: 09:00 - 18:00 UTC",
+   "FRI: 09:00 - 18:00 UTC",
+   "SAT: 07:00 - 13:00 UTC",
+   "SUN: -- - -- UTC"
+  ]
+ }
+}

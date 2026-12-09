@@ -1,0 +1,35 @@
+{
+ "h1": "Welcome to the Wagtail Bakery!",
+ "menu": [
+  [
+   "/breads/",
+   "Breads"
+  ],
+  [
+   "/locations/",
+   "Locations"
+  ],
+  [
+   "/blog/",
+   "Blog"
+  ],
+  [
+   "/gallery/",
+   "Gallery"
+  ],
+  [
+   "/contact-us/",
+   "Contact Us"
+  ],
+  [
+   "/about/",
+   "About"
+  ]
+ ],
+ "status": 200,
+ "toggle": [
+  "collapse",
+  "main-navigation",
+  true
+ ]
+}

@@ -1,0 +1,19 @@
+{
+  "language": "korean",
+  "permissions": {
+    "defaultMode": "default",
+    "allow": [
+      "Bash(git status*)",
+      "Bash(git diff*)",
+      "Bash(git log*)",
+      "Bash(git show*)",
+      "Bash(git tag)",
+      "Bash(.venv/bin/python manage.py test bakerydemo*)",
+      "Bash(.venv/bin/python manage.py check)",
+      "Bash(.venv-new/bin/python manage.py test bakerydemo*)",
+      "Bash(.venv-new/bin/python manage.py check)",
+      "Bash(python3 ../setup/kituv.py pip list*)",
+      "Bash(python3 ../setup/kituv.py pip check*)"
+    ]
+  }
+}
